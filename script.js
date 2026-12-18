@@ -3,12 +3,12 @@ const $=id=>document.getElementById(id);
 const gambar=$("gambar"),video=$("video"),narasi=new Audio();
 let hal=0,tujuan=null,bisu=false;
 
-const foto=JUDUL.map((_,i)=>{const im=new Image();im.src=`images/gambar${i+1}.jpg`;return im});
+const foto=JUDUL.map((_,i)=>{const im=new Image();im.src=`gambar${i+1}.jpg`;return im});
 JUDUL.forEach(()=>$("titik").appendChild(document.createElement("i")));
 
 function stopNarasi(){narasi.pause()}
 function putarNarasi(){
-  narasi.src=`audio/audio${hal+1}.mp3`;   // diabaikan bila file belum ada
+  narasi.src=`audio${hal+1}.mp3`;   // diabaikan bila file belum ada
   narasi.muted=bisu;
   narasi.play().catch(()=>{});
 }
@@ -32,7 +32,7 @@ function tampilkan(n,efek){
   if(efek){void gambar.offsetWidth;gambar.classList.add("balik")}
   video.pause();video.classList.remove("tampil");
   perbarui();putarNarasi();
-  if(n<JUDUL.length-1){video.src=`video/video${n+1}.mp4`;video.load()}
+  if(n<JUDUL.length-1){video.src=`video${n+1}.mp4`;video.load()}
 }
 function selesai(){
   if(tujuan===null)return;
@@ -46,7 +46,7 @@ function maju(){
   if(hal===JUDUL.length-1){stopNarasi();tampilkan(0,true);return}
   tujuan=hal+1;
   // "membuka kunci" narasi selagi masih dalam ketukan pengguna (penting di HP)
-  stopNarasi();narasi.muted=true;narasi.src=`audio/audio${tujuan+1}.mp3`;
+  stopNarasi();narasi.muted=true;narasi.src=`audio${tujuan+1}.mp3`;
   narasi.play().then(()=>{if(tujuan!==null)narasi.pause()}).catch(()=>{});
   video.muted=bisu;video.currentTime=0;
   video.play().catch(e=>{if(e.name!=="AbortError")selesai()});
