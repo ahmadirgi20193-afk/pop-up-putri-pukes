@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Legenda Putri Pukes</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div><h1>Legenda Putri Pukes</h1><p>Cerita Rakyat dari Tanah Gayo, Aceh</p></div>
+    <div class="alat">
+      <button id="suara" aria-label="Matikan suara">🔊</button>
+      <button id="layar" aria-label="Layar penuh">⛶</button>
+    </div>
+  </header>
+  <section class="baca">
+    <button id="mundur" class="nav" aria-label="Halaman sebelumnya">◀</button>
+    <div id="panggung">
+      <img id="gambar" src="images/gambar1.jpg" alt="Sampul Legenda Putri Pukes">
+      <video id="video" playsinline preload="auto"></video>
+      <button id="ketuk">Ketuk untuk membuka buku</button>
+      <button id="lewati" hidden>Lewati ⏭</button>
+    </div>
+    <button id="maju" class="nav" aria-label="Halaman berikutnya">▶</button>
+  </section>
+  <footer>
+    <h2 id="judul" aria-live="polite">Sampul Depan</h2>
+    <div id="titik" aria-hidden="true"></div>
+    <span id="nomor">1/7</span>
+  </footer>
+</main>
+<script src="js/script.js"></script>
+</body>
+</html>

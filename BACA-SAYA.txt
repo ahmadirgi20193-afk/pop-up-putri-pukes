@@ -1,0 +1,2 @@
+Letakkan narasi di folder ini dengan nama audio1.mp3 sampai audio7.mp3
+(audio1 = sampul, audio7 = halaman Pesan Moral). Website memutarnya otomatis.

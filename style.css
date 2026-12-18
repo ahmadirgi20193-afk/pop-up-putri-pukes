@@ -1,0 +1,48 @@
+:root{--krem:#fff3d6;--pinus:#1f4d38;--danau:#1d6a86;--jeumpa:#ffc62e;--merah:#8c2417}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:100%;place-items:center;font-family:"Trebuchet MS","Segoe UI",sans-serif;color:var(--krem);
+background:radial-gradient(ellipse at 50% 0,#4f9bb0,transparent 60%),linear-gradient(var(--danau),var(--pinus) 75%)}
+#app{width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));--lebar:min(calc(100vw - 210px),calc((100vh - 190px)*1.7778),1200px)}
+header{width:calc(var(--lebar) + 180px);max-width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font:700 clamp(20px,3vw,32px) Georgia,serif;color:var(--jeumpa);text-shadow:0 2px 0 #0006}
+header p{font-size:14px}
+.alat{display:flex;gap:8px}
+button{font:inherit;cursor:pointer;border:0;touch-action:manipulation}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.alat button{width:52px;height:52px;border-radius:50%;background:var(--krem);color:var(--pinus);font-size:24px}
+.baca{display:flex;align-items:center;justify-content:center;gap:14px;width:100%}
+#panggung{position:relative;width:var(--lebar);aspect-ratio:16/9;overflow:hidden;border-radius:8px 22px 22px 8px;border:6px solid #7a4a24;box-shadow:0 0 0 3px var(--jeumpa),0 22px 40px #0008;background:var(--pinus);perspective:1600px;touch-action:pan-y}
+#gambar,#video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#video{opacity:0;pointer-events:none}
+#video.tampil{opacity:1}
+#gambar.balik{animation:balik .55s ease-out;transform-origin:left center}
+@keyframes balik{from{transform:rotateY(-35deg);filter:brightness(.7)}to{transform:none}}
+.nav{flex:none;width:76px;height:76px;border-radius:50%;font-size:30px;background:var(--jeumpa);color:var(--merah);box-shadow:0 6px 0 #a9720c,0 10px 18px #0006}
+.nav:active{transform:translateY(4px);box-shadow:0 2px 0 #a9720c}
+.nav:disabled{opacity:.35;cursor:default}
+#ketuk{position:absolute;inset:0;width:100%;background:transparent;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2%}
+#ketuk::before{content:"👆";margin-right:-4px}
+#ketuk{color:#fff;font-weight:700;font-size:clamp(15px,2.4vw,26px);text-shadow:0 2px 4px #000,0 0 12px #000;gap:10px;animation:ajak 1.6s ease-in-out infinite}
+@keyframes ajak{50%{padding-bottom:3.5%}}
+#lewati{position:absolute;right:12px;bottom:12px;padding:12px 22px;border-radius:40px;font-weight:700;font-size:18px;background:var(--krem);color:var(--merah);box-shadow:0 4px 10px #0007}
+footer{text-align:center}
+h2{font:700 clamp(19px,2.6vw,28px) Georgia,serif}
+#titik{display:flex;gap:8px;justify-content:center;margin:8px}
+#titik i{width:12px;height:12px;border-radius:50%;background:#fff5}
+#titik i.aktif{background:var(--jeumpa);transform:scale(1.35)}
+#app.penuh{position:fixed;inset:0;justify-content:center;overflow:auto;background:var(--pinus)}
+@media (max-width:700px),(orientation:portrait){
+  #app{--lebar:calc(100vw - 32px)}
+  header{width:var(--lebar);max-width:760px}
+  .baca{display:grid;grid-template-columns:auto auto;gap:18px 60px;justify-content:center}
+  #panggung{grid-column:1/-1;grid-row:1;aspect-ratio:6/5;max-width:760px}
+  #mundur{grid-row:2;grid-column:1}
+  #maju{grid-row:2;grid-column:2}
+}
+@media (orientation:landscape) and (max-height:500px){
+  #app{--lebar:min(calc(100vw - 210px),calc((100vh - 100px)*1.7778));gap:4px}
+  header p,#titik,h1{display:none} header{justify-content:flex-end}
+  .alat button{width:40px;height:40px} h2{font-size:15px;display:inline;margin-right:8px}
+}
+@media (prefers-reduced-motion:reduce){#gambar.balik,#ketuk{animation:none}}
